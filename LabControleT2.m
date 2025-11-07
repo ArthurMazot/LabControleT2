@@ -20,8 +20,8 @@ tf1 = load('tf.mat');
 tf1 = tf1.tf1;
 
 s = tf('s');
-Kp = 500;
-Ki = 1000;
+Kp = 1;
+Ki = 0.01382;
 Cs = Kp*(s+Ki/Kp)/s; %Compensador
 
 figure(2)
@@ -29,7 +29,7 @@ rlocus(Cs*tf1)
 
 figure(3)
 hold on
-K = 5; %Ganho do Sistema / Ganho pra não ter sobressinal baseado no rlocus do sistema
+K = 0.1; %Ganho do Sistema / Ganho pra não ter sobressinal baseado no rlocus do sistema
 step(tf1/28.2) %Malha aberta / pelo ganho Dc
 step(feedback(K*Cs*tf1, 1, -1)) %Malha fechada
 legend('Malha aberta', 'Malha fechada');
@@ -42,4 +42,4 @@ Cn = c2d(Cs, 1, 'zoh');
 %          z - 1
 %Equação de recorrencia
 %Y[n+1] - Y[n] = 500*X[n+1] + 500*X[n]
-%Y[n] = Y[n+1] - 500*X[n+1] + 500*X[n]
+%Y[n] = Y[n+1] - 500*X[n+1] - 500*X[n]
