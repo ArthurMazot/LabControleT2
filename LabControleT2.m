@@ -3,7 +3,6 @@ close all
 
 dados = load('ensaio.txt');
 hold on
-
 plot(dados(:,1), 'r')
 plot(dados(:,2), 'g')
 plot(dados(:,3), 'b')
@@ -21,23 +20,26 @@ tf1 = load('tf.mat');
 tf1 = tf1.tf1;
 
 s = tf('s');
-Kp = 100;
-Ki = 2000;
+Kp = 500;
+Ki = 1000;
 Cs = Kp*(s+Ki/Kp)/s; %Compensador
 
 figure(2)
 rlocus(Cs*tf1)
 
 figure(3)
-K = 8; %Ganho do Sistema / Ganho pra não ter sobressinal baseado no rlocus do sistema
-step(feedback(K*Cs*tf1, 1, -1)) %Aplicando um degrau no sistema pra ver como ele reage
+hold on
+K = 5; %Ganho do Sistema / Ganho pra não ter sobressinal baseado no rlocus do sistema
+step(tf1/28.2) %Malha aberta / pelo ganho Dc
+step(feedback(K*Cs*tf1, 1, -1)) %Malha fechada
+legend('Malha aberta', 'Malha fechada');
 
+Cn = c2d(Cs, 1, 'zoh');
 %Discretiza o controlador com um tempo de amostragem = 1
 %e utilizando o metodo 'zoh'
-%       100 z + 1900
+%       500 z + 500
 % Cn =  ------------
 %          z - 1
-Cn = c2d(Cs, 1, 'zoh');
-%Equação de recorrencia (Terminar)
-%Y[n+1] - Y[n] = 100*X[n+1] + 1900*X[n]
-%Y[n] = Y[n+1] - 100*X[n+1] + 1900*X[n]
+%Equação de recorrencia
+%Y[n+1] - Y[n] = 500*X[n+1] + 500*X[n]
+%Y[n] = Y[n+1] - 500*X[n+1] + 500*X[n]
