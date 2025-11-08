@@ -20,6 +20,7 @@ tf1 = load('tf.mat');
 tf1 = tf1.tf1;
 
 s = tf('s');
+%Kp e ki foram pensados para colocar um zero em -0.01382 que é um polo da planta
 Kp = 1;
 Ki = 0.01382;
 Cs = Kp*(s+Ki/Kp)/s; %Compensador
@@ -29,7 +30,7 @@ rlocus(Cs*tf1)
 
 figure(3)
 hold on
-K = 0.1; %Ganho do Sistema / Ganho pra não ter sobressinal baseado no rlocus do sistema
+K = 0.1; %Ganho do Sistema
 step(tf1/28.2) %Malha aberta / pelo ganho Dc
 step(feedback(K*Cs*tf1, 1, -1)) %Malha fechada
 legend('Malha aberta', 'Malha fechada');
@@ -37,9 +38,10 @@ legend('Malha aberta', 'Malha fechada');
 Cn = c2d(Cs, 1, 'zoh');
 %Discretiza o controlador com um tempo de amostragem = 1
 %e utilizando o metodo 'zoh'
-%       500 z + 500
-% Cn =  ------------
-%          z - 1
+%       z - 0.9862
+% Cn =  ----------
+%         z - 1
 %Equação de recorrencia
-%Y[n+1] - Y[n] = 500*X[n+1] + 500*X[n]
-%Y[n] = Y[n+1] - 500*X[n+1] - 500*X[n]
+%Y[n+1] - Y[n] = X[n+1] - 0.9862*X[n]
+%Y[n] - Y[n-1] = X[n] - 0.9862*X[n-1]
+%Y[n] = Y[n-1] - 0.9862*X[n-1] + X[n]
